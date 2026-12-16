@@ -1,0 +1,44 @@
+spring:
+  config:
+    import: optional:file:./.env[.properties]
+  application:
+    name: povtas-social-network
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+  data:
+    redis:
+      url: ${REDIS_URL:redis://${REDIS_HOST:127.0.0.1}:${REDIS_PORT:6379}}
+      connect-timeout: 250ms
+      timeout: 500ms
+      repositories:
+        enabled: false
+
+springdoc:
+  paths-to-match: /api/**
+  default-produces-media-type: application/json
+  override-with-generic-response: false
+  swagger-ui:
+    disable-swagger-default-url: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+  storage:
+    s3:
+      endpoint: ${APP_STORAGE_S3_ENDPOINT:}
+      bucket: ${APP_STORAGE_S3_BUCKET:povtas-attachments}
+      region: ${APP_STORAGE_S3_REGION:us-east-1}
+      path-style: ${APP_STORAGE_S3_PATH_STYLE:false}
+      credentials:
+        access-key-id: ${AWS_ACCESS_KEY_ID:}
+        secret-access-key: ${AWS_SECRET_ACCESS_KEY:}
+        session-token: ${AWS_SESSION_TOKEN:}
